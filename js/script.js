@@ -138,14 +138,13 @@ function initMobileMenu() {
         menuBtn.addEventListener("click", () => {
             navlinks.classList.toggle("show");
         });
+        navlinks.querySelectorAll(".nav-link").forEach(link => {
+            link.addEventListener("click", () => {
+                navlinks.classList.remove("show");
+            });
+        });
     }
 }
-
-navLinks.querySelectorAll(".nav-link").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("show");
-    });
-});
 
 function initLiveClock() {
     const clockElement = document.getElementById("liveClock");
@@ -177,7 +176,7 @@ function initFAQAccordion() {
 
 
 function renderLiveBusStatusTable() {
-    const tableBody = document.getElementById("liveBusStatusTableBody");
+    const tableBody = document.getElementById("liveBusStatusBody");
     if (!tableBody) return;
     tableBody.innerHTML = busData.map(bus => `
         <tr>
@@ -195,9 +194,9 @@ function renderLiveBusStatusTable() {
 
 
 function renderBusScheduleTable() {
-    const tableBody = document.getElementById("busScheduleTableBody");
+    const tableBody = document.getElementById("busScheduleBody");
     if (!tableBody) return;
-    scheduleBody.innerHTML = busData.map(bus => `
+    tableBody.innerHTML = busData.map(bus => `
         <tr>
             <td class="bus-num-cell">${bus.busNumber}</td>
             <td>${bus.departureTime}</td>
@@ -211,7 +210,7 @@ function renderBusScheduleTable() {
 function startLiveStatusSimulation() {
     setInterval(() => {
        const randomBusIndex = Math.floor(Math.random() * busData.length);
-       const bus = busData[randomIndex];
+       const bus = busData[randomBusIndex];
         if (bus.status !== "Cancelled") {
             if (bus.etaMinutes > 1) {
                 bus.etaMinutes = Math.max(1, bus.etaMinutes + (Math.random() > 0.6 ? 1 : -1));
